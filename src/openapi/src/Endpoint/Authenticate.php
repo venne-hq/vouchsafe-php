@@ -10,7 +10,7 @@ class Authenticate extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implem
      * Each access token is valid for 24 hours, after which you will need to re-authenticate.
      * Once you have an access token, pass it in future requests as a [Bearer token](https://workos.com/blog/understanding-bearer-tokens) in an `Authorization` header.
      * Use an [SDK or library](https://help.vouchsafe.id/en/articles/12026847-vouchsafe-sdks-and-libraries) to simplify handling tokens
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param \Vouchsafe\OpenAPI\Model\AuthenticateInput $requestBody
      */
     public function __construct(\Vouchsafe\OpenAPI\Model\AuthenticateInput $requestBody)

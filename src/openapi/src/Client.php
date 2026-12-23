@@ -37,7 +37,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * In sandbox mode, the endpoint returns a mock "pass" response with sandbox values. No actual document processing occurs.
      * > **Request behaviour:** This is a synchronous endpoint. Processing typically takes 5-15 seconds
      * > depending on document complexity.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param \Vouchsafe\OpenAPI\Model\VerifySupportingDocumentsPostBody $requestBody
      * @throws \Vouchsafe\OpenAPI\Exception\VerifySupportingDocumentBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\VerifySupportingDocumentUnauthorizedException
@@ -162,7 +162,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     /**
      * List all verifications for your team.
      * This can be a long list, so filtering by status is recommended.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param array{
      *    "status"?: string, //Optional status filter.
      * } $queryParameters
@@ -186,13 +186,13 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * You can optionally provide more information/claims about the user, like their name, date of birth and address. Any that are provided will be checked against evidence the user gives.
      * If you do provide additional information about your user, you should let them know the information you are expecting them to verify. This helps prevent users getting stuck when the evidence they have does not match what you have provided.
      * #### Existing verifications
-     * If a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](https://docs.vouchsafe.id/api/v1/cancel-verification) endpoint.
+     * If a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](/api/v1/cancel-verification) endpoint.
      * #### Expiry
      * Verifications expire after the window configured on your flow (default: **7 days** from creation). Once expired, the verification link stops working and the verification will show as **Expired** in your dashboard.
      * v
      * You can override the expiry for a specific verification using the `expires_at` field. Provide an **ISO 8601 timestamp** (e.g. `2025-08-08T12:00:00Z`).
      * **Recommendation:** If you use this field, make sure the window is long enough for the user to receive and complete the verification - we recommend **at least 1 day**. Otherwise, omit `expires_at` and the default flow expiry window will be used.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param \Vouchsafe\OpenAPI\Model\RequestVerificationInput $requestBody
      * @throws \Vouchsafe\OpenAPI\Exception\RequestVerificationBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\RequestVerificationUnauthorizedException
@@ -227,7 +227,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * personal data (claim details, extracted document details, artefacts and enrichments) will be
      * empty. Check `erased_at` to distinguish an erased verification from one that simply never
      * collected that data.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The verification ID returned when you requested it.
      * @throws \Vouchsafe\OpenAPI\Exception\GetVerificationBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\GetVerificationUnauthorizedException
@@ -245,7 +245,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * Only verifications with a status of `InProgress` can be cancelled. Any other status returns a `409`.
      * Once cancelled, requesting a verification for the same email and flow creates a new verification.
      * In sandbox mode, you can call this endpoint to see the response for each sandbox verification account. The request does not persist any changes, so the sample verification retains its original status.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The verification ID returned when you requested it.
      * @throws \Vouchsafe\OpenAPI\Exception\CancelVerificationUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\CancelVerificationNotFoundException
@@ -261,7 +261,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     /**
      * Get the currently authenticated team.
      * Helpful for testing, especially when managing multiple client IDs and secrets.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @throws \Vouchsafe\OpenAPI\Exception\GetTeamBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\GetTeamUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
@@ -299,7 +299,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     /**
      * Run quick [background checks](https://help.vouchsafe.id/en/articles/11075009-how-background-checks-work) on a user's details.
      * Provide the user's details and the check(s) to run and receive the report.
-     * First line of address should be taken from the results returned by the [`GET /postcode` endpoint](https://docs.vouchsafe.id/api/v1/search-postcode).
+     * First line of address should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode).
      * The supported checks are:
      *   - `CreditBureau` checking credit reference agency data, plus public data like the electoral roll
      *   - `OnlineFootprint` checking against public traces of the user's online activity
@@ -323,7 +323,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     /**
      * Look up all addresses for a given UK postcode.
      * Useful for guaranteeing that a user's address is recognised before onboarding.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param array{
      *    "postcode": string, //UK postcode to search for.
      *                        //Example: `SW1A 2AA`
@@ -344,7 +344,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * Get a list of all the currently published verification flows.
      * Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
      * Referee-specific verification flows cannot be started independently, so are not returned by this endpoint.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @throws \Vouchsafe\OpenAPI\Exception\ListFlowsBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\ListFlowsUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\BadResponseException
@@ -358,7 +358,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     /**
      * Get a specific verification flow.
      * Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The ID of the flow to retrieve.
      * @throws \Vouchsafe\OpenAPI\Exception\GetFlowBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\GetFlowUnauthorizedException
@@ -395,7 +395,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * Each access token is valid for 24 hours, after which you will need to re-authenticate.
      * Once you have an access token, pass it in future requests as a [Bearer token](https://workos.com/blog/understanding-bearer-tokens) in an `Authorization` header.
      * Use an [SDK or library](https://help.vouchsafe.id/en/articles/12026847-vouchsafe-sdks-and-libraries) to simplify handling tokens
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param \Vouchsafe\OpenAPI\Model\AuthenticateInput $requestBody
      * @throws \Vouchsafe\OpenAPI\Exception\AuthenticateBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\AuthenticateUnauthorizedException
@@ -438,7 +438,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * Returns accounts that have ongoing AML/sanctions monitoring enabled,
      * with summary info including current alert status.
      * Use cursor-based pagination to iterate through results.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param array{
      *    "status"?: string, //Filter by alert status
      *    "cursor"?: string, //Cursor for pagination (ID of last item from previous page)
@@ -459,7 +459,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * Each alert has a `source` field that determines its shape:
      * - `"AML"` - triggered by a sanctions/PEP screening hit. Populates `matches[]` with the matched entities.
      * - `"FraudBlocklist"` - triggered by a match in our internal network. Populates `matched_on` with the datapoint that matched it (`"email"` and/or `"face"`).
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The account ID (SmartLookup ID)
      * @throws \Vouchsafe\OpenAPI\Exception\GetAccountDetailUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\GetAccountDetailForbiddenException
@@ -475,7 +475,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     /**
      * Toggle ongoing monitoring for an account.
      * Enable or disable AML/sanctions screening for an existing account.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The account ID (SmartLookup ID)
      * @param \Vouchsafe\OpenAPI\Model\ToggleAlertsInput $requestBody
      * @throws \Vouchsafe\OpenAPI\Exception\ToggleAlertsBadRequestException
@@ -498,7 +498,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * The alert ID can be found in the webhook notification payload (`alertId`),
      * or by calling `GET /v1/alerts/accounts/{id}` and reading the `id` field
      * on an alert in the response.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $alertId The alert ID
      * @throws \Vouchsafe\OpenAPI\Exception\AcknowledgeAlertUnauthorizedException
      * @throws \Vouchsafe\OpenAPI\Exception\AcknowledgeAlertForbiddenException

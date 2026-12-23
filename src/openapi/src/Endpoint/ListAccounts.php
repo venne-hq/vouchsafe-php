@@ -9,7 +9,7 @@ class ListAccounts extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implem
      * Returns accounts that have ongoing AML/sanctions monitoring enabled,
      * with summary info including current alert status.
      * Use cursor-based pagination to iterate through results.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param array{
      *    "status"?: string, //Filter by alert status
      *    "cursor"?: string, //Cursor for pagination (ID of last item from previous page)

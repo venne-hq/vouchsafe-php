@@ -37,7 +37,7 @@ class VerifySupportingDocument extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEnd
      * In sandbox mode, the endpoint returns a mock "pass" response with sandbox values. No actual document processing occurs.
      * > **Request behaviour:** This is a synchronous endpoint. Processing typically takes 5-15 seconds
      * > depending on document complexity.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param \Vouchsafe\OpenAPI\Model\VerifySupportingDocumentsPostBody $requestBody
      */
     public function __construct(\Vouchsafe\OpenAPI\Model\VerifySupportingDocumentsPostBody $requestBody)

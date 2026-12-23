@@ -11,7 +11,7 @@ class GetAccountDetail extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint im
      * Each alert has a `source` field that determines its shape:
      * - `"AML"` - triggered by a sanctions/PEP screening hit. Populates `matches[]` with the matched entities.
      * - `"FraudBlocklist"` - triggered by a match in our internal network. Populates `matched_on` with the datapoint that matched it (`"email"` and/or `"face"`).
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The account ID (SmartLookup ID)
      */
     public function __construct(string $id)

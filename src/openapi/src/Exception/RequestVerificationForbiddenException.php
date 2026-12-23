@@ -15,7 +15,7 @@ class RequestVerificationForbiddenException extends ForbiddenException
         private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response
     )
     {
-        parent::__construct('Your trial has expired. Please upgrade to a paid plan to continue using Vouchsafe.');
+        parent::__construct('Your trial has ended. Choose a plan to keep using the API.');
     }
     public function getApiErrorResponse(): \Vouchsafe\OpenAPI\Model\ApiErrorResponse
     {

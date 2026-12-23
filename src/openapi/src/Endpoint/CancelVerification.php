@@ -10,7 +10,7 @@ class CancelVerification extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint 
      * Only verifications with a status of `InProgress` can be cancelled. Any other status returns a `409`.
      * Once cancelled, requesting a verification for the same email and flow creates a new verification.
      * In sandbox mode, you can call this endpoint to see the response for each sandbox verification account. The request does not persist any changes, so the sample verification retains its original status.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The verification ID returned when you requested it.
      */
     public function __construct(string $id)

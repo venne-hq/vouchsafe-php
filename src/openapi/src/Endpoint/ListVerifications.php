@@ -7,7 +7,7 @@ class ListVerifications extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint i
     /**
      * List all verifications for your team.
      * This can be a long list, so filtering by status is recommended.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param array{
      *    "status"?: string, //Optional status filter.
      * } $queryParameters

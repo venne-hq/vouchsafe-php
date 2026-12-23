@@ -8,7 +8,7 @@ class ToggleAlerts extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implem
     /**
      * Toggle ongoing monitoring for an account.
      * Enable or disable AML/sanctions screening for an existing account.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The account ID (SmartLookup ID)
      * @param \Vouchsafe\OpenAPI\Model\ToggleAlertsInput $requestBody
      */

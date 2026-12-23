@@ -13,7 +13,7 @@ class AcknowledgeAlert extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint im
      * The alert ID can be found in the webhook notification payload (`alertId`),
      * or by calling `GET /v1/alerts/accounts/{id}` and reading the `id` field
      * on an alert in the response.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://docs.vouchsafe.id/sandbox).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $alertId The alert ID
      */
     public function __construct(string $alertId)

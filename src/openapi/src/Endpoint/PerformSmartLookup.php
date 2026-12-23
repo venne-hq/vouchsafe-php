@@ -7,7 +7,7 @@ class PerformSmartLookup extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint 
     /**
      * Run quick [background checks](https://help.vouchsafe.id/en/articles/11075009-how-background-checks-work) on a user's details.
      * Provide the user's details and the check(s) to run and receive the report.
-     * First line of address should be taken from the results returned by the [`GET /postcode` endpoint](https://docs.vouchsafe.id/api/v1/search-postcode).
+     * First line of address should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode).
      * The supported checks are:
      *   - `CreditBureau` checking credit reference agency data, plus public data like the electoral roll
      *   - `OnlineFootprint` checking against public traces of the user's online activity
