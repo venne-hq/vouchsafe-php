@@ -8,7 +8,7 @@ class GetVerification extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint imp
     /**
      * Get a single verification by ID.
      * Returns the latest status, claim details and results for a verification you previously requested.
-     * Vouchsafe will respond with:
+     * Venne will respond with:
      * - the verification status and timestamps
      * - the identity claim details (e.g. name, email, phone number)
      * - the list of checks performed (e.g. liveness, photo ID, email verification) including outcomes and validations

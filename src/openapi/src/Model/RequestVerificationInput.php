@@ -63,7 +63,7 @@ class RequestVerificationInput
      */
     public string $workflowId;
     /**
-     * An identifier from your own systems, to avoid needing to store Vouchsafe's own ID.
+     * An identifier from your own systems, to avoid needing to store Venne's own ID.
      *
      * @var string
      */

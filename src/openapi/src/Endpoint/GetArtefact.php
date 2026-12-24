@@ -10,9 +10,9 @@ class GetArtefact extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint impleme
      * For security reasons, other endpoints (e.g. `GET /verifications/{id}`) may return only an `artefact_key`.
      * Use this endpoint to exchange that key for a **time-limited pre-signed URL** that can be used
      * to download the file.
-     * You can also pass a **verification ID** instead of an artefact key. Vouchsafe then returns a pre-signed URL to that verification's **PDF report**.
+     * You can also pass a **verification ID** instead of an artefact key. Venne then returns a pre-signed URL to that verification's **PDF report**.
      * Reports aren't available while a verification is in progress or awaiting review, and return `409 Report not available`.
-     * Vouchsafe will respond with:
+     * Venne will respond with:
      * - the requested `artefact_key`
      * - a `download_url` (pre-signed and time-limited)
      * - an `expires_at` timestamp (ISO 8601, UTC)

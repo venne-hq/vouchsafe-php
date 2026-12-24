@@ -37,7 +37,7 @@ class VerifyEvisa extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint impleme
      * On a successful response, artefacts are returned inline with pre-signed download URLs.
      * You have **30 minutes** to download them before the URLs expire.
      * **Sandbox testing:**
-     * Use these share codes in [sandbox mode](https://help.vouchsafe.id/en/articles/11979598-how-does-sandbox-mode-work) to test different outcomes:
+     * Use these share codes in [sandbox mode](/sandbox) to test different outcomes:
      * > Sandbox codes are exempt from the prefix check — they work with any `sub_type`.
      * - `PASS12345` - Returns a successful verification with "Pass" outcome
      * - `FAIL12345` - Returns a failed verification (e.g. expired status)

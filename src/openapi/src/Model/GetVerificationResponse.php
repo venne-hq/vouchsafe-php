@@ -77,7 +77,7 @@ class GetVerificationResponse
      */
     public ?string $workflowId;
     /**
-     * An identifier from your own systems, to avoid needing to store Vouchsafe's own ID Provided at request time.
+     * An identifier from your own systems, to avoid needing to store Venne's own ID Provided at request time.
      *
      * @var string|null
      */

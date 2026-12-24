@@ -5,7 +5,7 @@ namespace Vouchsafe\OpenAPI\Endpoint;
 class PerformSmartLookup extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implements \Vouchsafe\OpenAPI\Runtime\Client\Endpoint
 {
     /**
-     * Run quick [background checks](https://help.vouchsafe.id/en/articles/11075009-how-background-checks-work) on a user's details.
+     * Run quick background checks on a user's details.
      * Provide the user's details and the check(s) to run and receive the report.
      * First line of address should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode).
      * The supported checks are:
@@ -15,7 +15,7 @@ class PerformSmartLookup extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint 
      * ### Caching and billing
      * To make it easier to test and demo, if you run the same smart lookup query within four hours, your results will be cached and you will not be charged again.
      * The `billable` field in the response body indicates whether tokens were charged for this call.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://help.vouchsafe.id/en/articles/11979598-how-does-sandbox-mode-work).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param \Vouchsafe\OpenAPI\Model\SmartLookupInput $requestBody
      */
     public function __construct(\Vouchsafe\OpenAPI\Model\SmartLookupInput $requestBody)

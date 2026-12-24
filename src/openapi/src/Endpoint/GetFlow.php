@@ -7,7 +7,7 @@ class GetFlow extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implements 
     protected $id;
     /**
      * Get a specific verification flow.
-     * Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
+     * Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](/api/v1/request-verification).
      * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The ID of the flow to retrieve.
      */

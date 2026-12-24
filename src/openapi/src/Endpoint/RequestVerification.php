@@ -7,7 +7,7 @@ class RequestVerification extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint
     /**
      * Request a new verification.
      * Provide the user's email and the ID of one of your verification flows to send them through.
-     * Vouchsafe will respond with:
+     * Venne will respond with:
      * - a URL to redirect to the user to
      * - a unique ID for you to track the verification
      * If you have enabled "On request creation" emails in your flow, this also sends them an email.

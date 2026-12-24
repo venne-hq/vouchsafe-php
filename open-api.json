@@ -3011,7 +3011,7 @@
           },
           "external_id": {
             "type": "string",
-            "description": "An identifier from your own systems, to avoid needing to store Vouchsafe's own ID."
+            "description": "An identifier from your own systems, to avoid needing to store Venne's own ID."
           },
           "redirect_url": {
             "type": "string",
@@ -3117,7 +3117,7 @@
           "external_id": {
             "type": "string",
             "nullable": true,
-            "description": "An identifier from your own systems, to avoid needing to store Vouchsafe's own ID Provided at request time."
+            "description": "An identifier from your own systems, to avoid needing to store Venne's own ID Provided at request time."
           },
           "identity_profile": {
             "$ref": "#/components/schemas/IdentityProfile",
@@ -6691,7 +6691,7 @@
           },
           "trust_framework_version": {
             "type": "string",
-            "description": "The version of the UK DVS trust framework Vouchsafe was certified against at the time of the check."
+            "description": "The version of the UK DVS trust framework Vouchsafe Limited was certified against at the time of the check."
           },
           "identity_verified": {
             "type": "boolean",
@@ -6715,11 +6715,11 @@
           },
           "registration_confirmed": {
             "type": "boolean",
-            "description": "Whether Vouchsafe was registered to the UK digital identity services register at the time of the check."
+            "description": "Whether Vouchsafe Limited was registered to the UK digital identity services register at the time of the check."
           },
           "registration_entry": {
             "type": "string",
-            "description": "Vouchsafe's entry on the UK digital identity services register."
+            "description": "Vouchsafe Limited's entry on the UK digital identity services register."
           }
         },
         "required": [
@@ -6796,7 +6796,7 @@
           "external_id": {
             "type": "string",
             "nullable": true,
-            "description": "An identifier from your own systems, to avoid needing to store Vouchsafe's own ID Provided at request time."
+            "description": "An identifier from your own systems, to avoid needing to store Venne's own ID Provided at request time."
           },
           "identity_profile": {
             "$ref": "#/components/schemas/IdentityProfile",
@@ -7523,7 +7523,7 @@
         "additionalProperties": false
       },
       "Flow": {
-        "description": "The core feature of Vouchsafe is the verification flow.\n\nIt is a customisable set of steps that:\n\n- collects and validates evidence from your end user\n- runs background checks on that evidence and returns a result\n\nYou can make as many verification flows as you like for different business purposes.",
+        "description": "The core feature of Venne is the verification flow.\n\nIt is a customisable set of steps that:\n\n- collects and validates evidence from your end user\n- runs background checks on that evidence and returns a result\n\nYou can make as many verification flows as you like for different business purposes.",
         "properties": {
           "id": {
             "type": "string",
@@ -7549,7 +7549,7 @@
           "tokens_per_verification": {
             "type": "number",
             "format": "double",
-            "description": "How many tokens the flow uses per completed verification. [What are tokens?](https://help.vouchsafe.id/en/articles/11075413-what-are-tokens)"
+            "description": "How many tokens the flow uses per completed verification."
           }
         },
         "required": [
@@ -9004,7 +9004,7 @@
             }
           }
         },
-        "description": "Verify a person's UK eVisa using their Home Office share code.\n\nThis endpoint allows you to verify a person's `immigration status`, `right to work`, or `right to rent` eVisa\nby providing their share code and date of birth. The share code is obtained by\nthe individual from the UK Home Office online service.\n\n**Supported verification types:**\n- `ImmigrationStatus` - Check a person's immigration status (e.g., Settled, Skilled Worker, Youth Mobility Scheme)\n- `RightToWork` - Check a person's right to work in the UK\n- `RightToRent` - Check a person's right to rent property in the UK\n\n**Share code format:**\nEach share code begins with a letter that identifies its type. Submitting a code whose prefix does not\nmatch the requested `sub_type` returns `HTTP 400` with a `payload.share_code` error detail.\n| sub_type | Expected prefix |\n|----------|-----------------|\n| `ImmigrationStatus` | `S` |\n| `RightToWork` | `W` |\n| `RightToRent` | `R` |\n\n> **Request behaviour:** This is a synchronous endpoint. It can take up to 20 seconds.\n\n**Response summary:**\n| HTTP Status | Meaning | Action |\n|-------------|---------|--------|\n| `200` | Verification completed | Check the `outcome` field (`pass`, `fail`, or `inconclusive`) |\n| `422` | Share code locked out by GOV.UK | Retry with a new share code |\n| `503` | Service temporarily unavailable | Retry with exponential backoff |\n\n**Billing:**\nAn API call is billable when the eVisa was found on GOV.UK, regardless of whether the verification\noutcome is `pass`, `fail`, or `inconclusive`. If the `share_code` or `date_of_birth` is invalid and no eVisa can be\nretrieved, the response will have `billable: false` and you will not be charged.\nError responses (`HTTP 422`, `HTTP 503`) are also not billable and return an Error response body.\n\n**Artefacts:**\nOn a successful response, artefacts are returned inline with pre-signed download URLs.\nYou have **30 minutes** to download them before the URLs expire.\n\n\n**Sandbox testing:**\nUse these share codes in [sandbox mode](https://help.vouchsafe.id/en/articles/11979598-how-does-sandbox-mode-work) to test different outcomes:\n> Sandbox codes are exempt from the prefix check — they work with any `sub_type`.\n- `PASS12345` - Returns a successful verification with \"Pass\" outcome\n- `FAIL12345` - Returns a failed verification (e.g. expired status)\n- `INC123456` - Returns an inconclusive verification (unrecognised indefinite immigration status)\n- `ERROR1234` - Returns an error response\n- `BADCODE12` - Returns a non-billable failed verification (e.g. invalid share code)\n- `WRONGDOB1` - Returns a non-billable failed verification (e.g. wrong date of birth)\n**Response fields by outcome:**\n- `pass`: all fields for the sub-type will be populated.\n- `fail`: `extracted_details` may be partially populated or empty depending on which validation step failed.\n- `inconclusive`: all identity fields are populated but date-based validations could not be performed.\n\n**Inconclusive outcome (`ImmigrationStatus` only):**\nSome immigration statuses are indefinite (i.e. they have no expiry date or start date on GOV.UK) but are not yet on our recognised list. In this case the eVisa is successfully retrieved and all identity details are returned, but the date validations (`evisa_started`, `evisa_not_expired`) cannot be performed. The response will have:\n- `outcome: \"inconclusive\"`\n- `evisa_started` and `evisa_not_expired` both with `status: \"inconclusive\"` and `failed_reasons: [\"UNRECOGNISED_INDEFINITE_STATUS\"]`\n- `expiration_date: null` and `valid_from: null` in `extracted_details`\n\n**eVisa conditions:**\n> This feature is experimental and only available for `RightToWork` eVisas.\nThe `evisa_conditions` object (within the `extracted_details` object) contains certain employment conditions extracted\nverbatim from the eVisa text or `null` if that condition could not be extracted from the eVisa.\n\nAlways check `extraction_success` before using the object:\n- **`true`**: conditions were successfully extracted — each non-null value is a verbatim quote from the eVisa\n- **`false`**: extraction could not be performed — manually review the conditions on the eVisa\n\n**Available fields:**\n\n- `max_weekly_hours` (string | null): verbatim phrase stating a limit on weekly working hours, or `null` if uncapped.\n  Covers both primary job caps (e.g. student term-time limit) and additional part-time caps (e.g. sponsored workers).\n\n- `no_self_employment` (string | null): verbatim phrase prohibiting running a business or being self-employed,\n  or `null` if no such prohibition is stated.",
+        "description": "Verify a person's UK eVisa using their Home Office share code.\n\nThis endpoint allows you to verify a person's `immigration status`, `right to work`, or `right to rent` eVisa\nby providing their share code and date of birth. The share code is obtained by\nthe individual from the UK Home Office online service.\n\n**Supported verification types:**\n- `ImmigrationStatus` - Check a person's immigration status (e.g., Settled, Skilled Worker, Youth Mobility Scheme)\n- `RightToWork` - Check a person's right to work in the UK\n- `RightToRent` - Check a person's right to rent property in the UK\n\n**Share code format:**\nEach share code begins with a letter that identifies its type. Submitting a code whose prefix does not\nmatch the requested `sub_type` returns `HTTP 400` with a `payload.share_code` error detail.\n| sub_type | Expected prefix |\n|----------|-----------------|\n| `ImmigrationStatus` | `S` |\n| `RightToWork` | `W` |\n| `RightToRent` | `R` |\n\n> **Request behaviour:** This is a synchronous endpoint. It can take up to 20 seconds.\n\n**Response summary:**\n| HTTP Status | Meaning | Action |\n|-------------|---------|--------|\n| `200` | Verification completed | Check the `outcome` field (`pass`, `fail`, or `inconclusive`) |\n| `422` | Share code locked out by GOV.UK | Retry with a new share code |\n| `503` | Service temporarily unavailable | Retry with exponential backoff |\n\n**Billing:**\nAn API call is billable when the eVisa was found on GOV.UK, regardless of whether the verification\noutcome is `pass`, `fail`, or `inconclusive`. If the `share_code` or `date_of_birth` is invalid and no eVisa can be\nretrieved, the response will have `billable: false` and you will not be charged.\nError responses (`HTTP 422`, `HTTP 503`) are also not billable and return an Error response body.\n\n**Artefacts:**\nOn a successful response, artefacts are returned inline with pre-signed download URLs.\nYou have **30 minutes** to download them before the URLs expire.\n\n\n**Sandbox testing:**\nUse these share codes in [sandbox mode](/sandbox) to test different outcomes:\n> Sandbox codes are exempt from the prefix check — they work with any `sub_type`.\n- `PASS12345` - Returns a successful verification with \"Pass\" outcome\n- `FAIL12345` - Returns a failed verification (e.g. expired status)\n- `INC123456` - Returns an inconclusive verification (unrecognised indefinite immigration status)\n- `ERROR1234` - Returns an error response\n- `BADCODE12` - Returns a non-billable failed verification (e.g. invalid share code)\n- `WRONGDOB1` - Returns a non-billable failed verification (e.g. wrong date of birth)\n**Response fields by outcome:**\n- `pass`: all fields for the sub-type will be populated.\n- `fail`: `extracted_details` may be partially populated or empty depending on which validation step failed.\n- `inconclusive`: all identity fields are populated but date-based validations could not be performed.\n\n**Inconclusive outcome (`ImmigrationStatus` only):**\nSome immigration statuses are indefinite (i.e. they have no expiry date or start date on GOV.UK) but are not yet on our recognised list. In this case the eVisa is successfully retrieved and all identity details are returned, but the date validations (`evisa_started`, `evisa_not_expired`) cannot be performed. The response will have:\n- `outcome: \"inconclusive\"`\n- `evisa_started` and `evisa_not_expired` both with `status: \"inconclusive\"` and `failed_reasons: [\"UNRECOGNISED_INDEFINITE_STATUS\"]`\n- `expiration_date: null` and `valid_from: null` in `extracted_details`\n\n**eVisa conditions:**\n> This feature is experimental and only available for `RightToWork` eVisas.\nThe `evisa_conditions` object (within the `extracted_details` object) contains certain employment conditions extracted\nverbatim from the eVisa text or `null` if that condition could not be extracted from the eVisa.\n\nAlways check `extraction_success` before using the object:\n- **`true`**: conditions were successfully extracted — each non-null value is a verbatim quote from the eVisa\n- **`false`**: extraction could not be performed — manually review the conditions on the eVisa\n\n**Available fields:**\n\n- `max_weekly_hours` (string | null): verbatim phrase stating a limit on weekly working hours, or `null` if uncapped.\n  Covers both primary job caps (e.g. student term-time limit) and additional part-time caps (e.g. sponsored workers).\n\n- `no_self_employment` (string | null): verbatim phrase prohibiting running a business or being self-employed,\n  or `null` if no such prohibition is stated.",
         "tags": [
           "Verify"
         ],
@@ -9050,7 +9050,7 @@
                 "examples": {
                   "Example 1": {
                     "value": {
-                      "url": "https://app.vouchsafe.id/verify-new/111-token",
+                      "url": "https://venne.app/verify-new/111-token",
                       "id": "111",
                       "flow_id": "sandbox-flow",
                       "workflow_id": "sandbox-flow",
@@ -9102,7 +9102,7 @@
             }
           }
         },
-        "description": "Request a new verification.\n\nProvide the user's email and the ID of one of your verification flows to send them through.\n\nVouchsafe will respond with:\n\n- a URL to redirect to the user to\n- a unique ID for you to track the verification\n\nIf you have enabled \"On request creation\" emails in your flow, this also sends them an email.\n\nYou can optionally provide more information/claims about the user, like their name, date of birth and address. Any that are provided will be checked against evidence the user gives.\n\nIf you do provide additional information about your user, you should let them know the information you are expecting them to verify. This helps prevent users getting stuck when the evidence they have does not match what you have provided.\n\n#### Existing verifications\n\nIf a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](/api/v1/cancel-verification) endpoint.\n\n#### Expiry\n\nVerifications expire after the window configured on your flow (default: **7 days** from creation). Once expired, the verification link stops working and the verification will show as **Expired** in your dashboard.\nv\nYou can override the expiry for a specific verification using the `expires_at` field. Provide an **ISO 8601 timestamp** (e.g. `2025-08-08T12:00:00Z`). \n\n**Recommendation:** If you use this field, make sure the window is long enough for the user to receive and complete the verification - we recommend **at least 1 day**. Otherwise, omit `expires_at` and the default flow expiry window will be used.\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
+        "description": "Request a new verification.\n\nProvide the user's email and the ID of one of your verification flows to send them through.\n\nVenne will respond with:\n\n- a URL to redirect to the user to\n- a unique ID for you to track the verification\n\nIf you have enabled \"On request creation\" emails in your flow, this also sends them an email.\n\nYou can optionally provide more information/claims about the user, like their name, date of birth and address. Any that are provided will be checked against evidence the user gives.\n\nIf you do provide additional information about your user, you should let them know the information you are expecting them to verify. This helps prevent users getting stuck when the evidence they have does not match what you have provided.\n\n#### Existing verifications\n\nIf a user already has an in progress verification for the same email address and flow, a new verification is not created. To start a new verification for that user in the same flow, first cancel their existing verification using the [CancelVerification](/api/v1/cancel-verification) endpoint.\n\n#### Expiry\n\nVerifications expire after the window configured on your flow (default: **7 days** from creation). Once expired, the verification link stops working and the verification will show as **Expired** in your dashboard.\nv\nYou can override the expiry for a specific verification using the `expires_at` field. Provide an **ISO 8601 timestamp** (e.g. `2025-08-08T12:00:00Z`). \n\n**Recommendation:** If you use this field, make sure the window is long enough for the user to receive and complete the verification - we recommend **at least 1 day**. Otherwise, omit `expires_at` and the default flow expiry window will be used.\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
         "tags": [
           "Verifications"
         ],
@@ -9519,7 +9519,7 @@
             }
           }
         },
-        "description": "Get a single verification by ID.\n\nReturns the latest status, claim details and results for a verification you previously requested.\n\nVouchsafe will respond with:\n\n- the verification status and timestamps\n- the identity claim details (e.g. name, email, phone number)\n- the list of checks performed (e.g. liveness, photo ID, email verification) including outcomes and validations\n- results of any background checks (e.g. radar, online footprint analysis, aml sanctions)\n\n#### Downloading files (artefacts)\n\nSome checks may include an `artefacts` array (for example: face scan or document images).\nFor security reasons, the verification response only contains an `artefact key` — not the file itself.\n\nTo download an artefact, use:\n\n- `GET /artefacts/{artefact_key}`\n\nThis returns a **time-limited pre-signed URL** which can be used to download the file.\n\n#### Erased verifications\n\nIf the data subject has exercised their right to erasure, the verification's `erased_at`\ntimestamp will be set, and `erased_by` records the operator who ran the erasure. The\nverification's `status` and timestamps are retained so you keep an audit trail, but all\npersonal data (claim details, extracted document details, artefacts and enrichments) will be\nempty. Check `erased_at` to distinguish an erased verification from one that simply never\ncollected that data.\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
+        "description": "Get a single verification by ID.\n\nReturns the latest status, claim details and results for a verification you previously requested.\n\nVenne will respond with:\n\n- the verification status and timestamps\n- the identity claim details (e.g. name, email, phone number)\n- the list of checks performed (e.g. liveness, photo ID, email verification) including outcomes and validations\n- results of any background checks (e.g. radar, online footprint analysis, aml sanctions)\n\n#### Downloading files (artefacts)\n\nSome checks may include an `artefacts` array (for example: face scan or document images).\nFor security reasons, the verification response only contains an `artefact key` — not the file itself.\n\nTo download an artefact, use:\n\n- `GET /artefacts/{artefact_key}`\n\nThis returns a **time-limited pre-signed URL** which can be used to download the file.\n\n#### Erased verifications\n\nIf the data subject has exercised their right to erasure, the verification's `erased_at`\ntimestamp will be set, and `erased_by` records the operator who ran the erasure. The\nverification's `status` and timestamps are retained so you keep an audit trail, but all\npersonal data (claim details, extracted document details, artefacts and enrichments) will be\nempty. Check `erased_at` to distinguish an erased verification from one that simply never\ncollected that data.\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
         "tags": [
           "Verifications"
         ],
@@ -9659,7 +9659,7 @@
             }
           }
         },
-        "description": "Create a new team (Partners only).\n\nCreates a new team with the specified configuration and admin users.\n\nVouchsafe will respond with:\n\n- a unique team ID for tracking\n- the team name and public-facing name\n- client credentials to authenticate team API requests\n- creation timestamp (ISO 8601 format)\n\nThe provided admin emails will be granted administrative access to manage the team's settings and workflows.\n\n**Note:** This endpoint requires a valid partner token in the `X-Partner-Token` header.",
+        "description": "Create a new team (Partners only).\n\nCreates a new team with the specified configuration and admin users.\n\nVenne will respond with:\n\n- a unique team ID for tracking\n- the team name and public-facing name\n- client credentials to authenticate team API requests\n- creation timestamp (ISO 8601 format)\n\nThe provided admin emails will be granted administrative access to manage the team's settings and workflows.\n\n**Note:** This endpoint requires a valid partner token in the `X-Partner-Token` header.",
         "tags": [
           "Team"
         ],
@@ -9969,7 +9969,7 @@
             }
           }
         },
-        "description": "Run quick [background checks](https://help.vouchsafe.id/en/articles/11075009-how-background-checks-work) on a user's details.\n\nProvide the user's details and the check(s) to run and receive the report.\n\nFirst line of address should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode).\n\nThe supported checks are:\n  - `CreditBureau` checking credit reference agency data, plus public data like the electoral roll\n  - `OnlineFootprint` checking against public traces of the user's online activity\n  - `AML` checking international sanctions database, watchlists and other lists of high-risk people\n\n### Caching and billing\n\nTo make it easier to test and demo, if you run the same smart lookup query within four hours, your results will be cached and you will not be charged again.\n\nThe `billable` field in the response body indicates whether tokens were charged for this call.\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](https://help.vouchsafe.id/en/articles/11979598-how-does-sandbox-mode-work).",
+        "description": "Run quick background checks on a user's details.\n\nProvide the user's details and the check(s) to run and receive the report.\n\nFirst line of address should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode).\n\nThe supported checks are:\n  - `CreditBureau` checking credit reference agency data, plus public data like the electoral roll\n  - `OnlineFootprint` checking against public traces of the user's online activity\n  - `AML` checking international sanctions database, watchlists and other lists of high-risk people\n\n### Caching and billing\n\nTo make it easier to test and demo, if you run the same smart lookup query within four hours, your results will be cached and you will not be charged again.\n\nThe `billable` field in the response body indicates whether tokens were charged for this call.\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
         "tags": [
           "Smart Lookups"
         ],
@@ -10493,7 +10493,7 @@
             }
           }
         },
-        "description": "\nGet a list of all the currently published verification flows.\n\nUse an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).\n\nReferee-specific verification flows cannot be started independently, so are not returned by this endpoint.\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
+        "description": "\nGet a list of all the currently published verification flows.\n\nUse an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](/api/v1/request-verification).\n\nReferee-specific verification flows cannot be started independently, so are not returned by this endpoint.\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
         "tags": [
           "Flows"
         ],
@@ -10562,7 +10562,7 @@
             }
           }
         },
-        "description": "\nGet a specific verification flow.\n\nUse an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
+        "description": "\nGet a specific verification flow.\n\nUse an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](/api/v1/request-verification).\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
         "tags": [
           "Flows"
         ],
@@ -10666,7 +10666,7 @@
             }
           }
         },
-        "description": "Get the digital ID schemes, photo IDs, supporting documents and trusted data sources Vouchsafe covers, optionally filtered by country and/or type.\n\nEach item is listed once, with every jurisdiction it applies to in `country_codes`. Items that apply everywhere (e.g. passports, or supporting documents which aren't restricted by country) have an empty `country_codes` array.\n\nDIGITAL_ID includes our full digital ID provider catalog, not just the providers Vouchsafe has a working verification flow for — `id` is `null` for anything that can't be submitted anywhere today.",
+        "description": "Get the digital ID schemes, photo IDs, supporting documents and trusted data sources Venne covers, optionally filtered by country and/or type.\n\nEach item is listed once, with every jurisdiction it applies to in `country_codes`. Items that apply everywhere (e.g. passports, or supporting documents which aren't restricted by country) have an empty `country_codes` array.\n\nDIGITAL_ID includes our full digital ID provider catalog, not just the providers Venne has a working verification flow for — `id` is `null` for anything that can't be submitted anywhere today.",
         "tags": [
           "Coverage"
         ],
@@ -10741,7 +10741,7 @@
             }
           }
         },
-        "description": "Get the access token, needed for all other API requests.\n\nYou will need your client ID and secret from the **API Integration** tab of the Vouchsafe dashboard.\n\nEach access token is valid for 24 hours, after which you will need to re-authenticate.\n\nOnce you have an access token, pass it in future requests as a [Bearer token](https://workos.com/blog/understanding-bearer-tokens) in an `Authorization` header.\n\nUse an [SDK or library](https://help.vouchsafe.id/en/articles/12026847-vouchsafe-sdks-and-libraries) to simplify handling tokens\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
+        "description": "Get the access token, needed for all other API requests.\n\nYou will need your client ID and secret from the **API Integration** tab of the Venne dashboard.\n\nEach access token is valid for 24 hours, after which you will need to re-authenticate.\n\nOnce you have an access token, pass it in future requests as a [Bearer token](https://workos.com/blog/understanding-bearer-tokens) in an `Authorization` header.\n\nOur SDKs for [Node.js](https://github.com/venne-hq/vouchsafe-node) and [PHP](https://github.com/venne-hq/vouchsafe-php) handle tokens for you.\n\n> This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).",
         "tags": [
           "Authentication"
         ],
@@ -10824,7 +10824,7 @@
             }
           }
         },
-        "description": "Get an artefact download link.\n\nFor security reasons, other endpoints (e.g. `GET /verifications/{id}`) may return only an `artefact_key`.\nUse this endpoint to exchange that key for a **time-limited pre-signed URL** that can be used\nto download the file.\n\nYou can also pass a **verification ID** instead of an artefact key. Vouchsafe then returns a pre-signed URL to that verification's **PDF report**.\nReports aren't available while a verification is in progress or awaiting review, and return `409 Report not available`.\n\nVouchsafe will respond with:\n- the requested `artefact_key`\n- a `download_url` (pre-signed and time-limited)\n- an `expires_at` timestamp (ISO 8601, UTC)\n\n**Note:** The `download_url` will stop working after `expires_at`.\nIf it expires, request a new URL using this endpoint.",
+        "description": "Get an artefact download link.\n\nFor security reasons, other endpoints (e.g. `GET /verifications/{id}`) may return only an `artefact_key`.\nUse this endpoint to exchange that key for a **time-limited pre-signed URL** that can be used\nto download the file.\n\nYou can also pass a **verification ID** instead of an artefact key. Venne then returns a pre-signed URL to that verification's **PDF report**.\nReports aren't available while a verification is in progress or awaiting review, and return `409 Report not available`.\n\nVenne will respond with:\n- the requested `artefact_key`\n- a `download_url` (pre-signed and time-limited)\n- an `expires_at` timestamp (ISO 8601, UTC)\n\n**Note:** The `download_url` will stop working after `expires_at`.\nIf it expires, request a new URL using this endpoint.",
         "tags": [
           "Artefacts"
         ],
@@ -11279,13 +11279,13 @@
     }
   },
   "info": {
-    "title": "Vouchsafe API docs",
+    "title": "Venne API docs",
     "version": "0.1.0",
-    "description": "Vouchsafe offers a REST API to conduct operations programmatically.\n\nYou can request and manage verifications, as well as perform smart lookups.\n\nTo use the API, you need a client ID and secret from the Vouchsafe dashboard. [Sign up here](https://app.vouchsafe.id/) if you haven't already.\n\nWe also have a [video guide](https://www.youtube.com/playlist?list=PLx6V6SSTMuF_ZNWBPnysvwmdIwboLViE8) showing the basics, as well as [SDKs and libraries](https://help.vouchsafe.id/en/articles/12026847-vouchsafe-sdks-and-libraries) for popular languages.",
+    "description": "Venne offers a REST API to conduct operations programmatically.\n\nYou can request and manage verifications, as well as perform smart lookups.\n\nTo use the API, you need a client ID and secret from the Venne dashboard. [Sign up here](https://venne.app/) if you haven't already.\n\nWe also have a [video guide](https://www.youtube.com/playlist?list=PLx6V6SSTMuF_ZNWBPnysvwmdIwboLViE8) showing the basics, as well as SDKs for [Node.js](https://github.com/venne-hq/vouchsafe-node) and [PHP](https://github.com/venne-hq/vouchsafe-php).",
     "contact": {
-      "name": "Vouchsafe",
-      "url": "https://help.vouchsafe.id",
-      "email": "help@vouchsafe.id"
+      "name": "Venne",
+      "url": "https://help.venne.app",
+      "email": "support@venne.app"
     },
     "license": {
       "name": "Terms of use",

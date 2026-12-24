@@ -21,7 +21,7 @@ class CertifiedDetails
      */
     public bool $supplementaryCodeCompliant;
     /**
-     * The version of the UK DVS trust framework Vouchsafe was certified against at the time of the check.
+     * The version of the UK DVS trust framework Vouchsafe Limited was certified against at the time of the check.
      *
      * @var string
      */
@@ -57,13 +57,13 @@ class CertifiedDetails
      */
     public string $evidenceCheckedBy;
     /**
-     * Whether Vouchsafe was registered to the UK digital identity services register at the time of the check.
+     * Whether Vouchsafe Limited was registered to the UK digital identity services register at the time of the check.
      *
      * @var bool
      */
     public bool $registrationConfirmed;
     /**
-     * Vouchsafe's entry on the UK digital identity services register.
+     * Vouchsafe Limited's entry on the UK digital identity services register.
      *
      * @var string
      */

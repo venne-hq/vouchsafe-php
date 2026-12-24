@@ -35,7 +35,7 @@ class Flow
      */
     public ?string $archivedAt;
     /**
-     * How many tokens the flow uses per completed verification. [What are tokens?](https://help.vouchsafe.id/en/articles/11075413-what-are-tokens)
+     * How many tokens the flow uses per completed verification.
      *
      * @var float
      */

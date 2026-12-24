@@ -116,7 +116,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * On a successful response, artefacts are returned inline with pre-signed download URLs.
      * You have **30 minutes** to download them before the URLs expire.
      * **Sandbox testing:**
-     * Use these share codes in [sandbox mode](https://help.vouchsafe.id/en/articles/11979598-how-does-sandbox-mode-work) to test different outcomes:
+     * Use these share codes in [sandbox mode](/sandbox) to test different outcomes:
      * > Sandbox codes are exempt from the prefix check — they work with any `sub_type`.
      * - `PASS12345` - Returns a successful verification with "Pass" outcome
      * - `FAIL12345` - Returns a failed verification (e.g. expired status)
@@ -179,7 +179,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     /**
      * Request a new verification.
      * Provide the user's email and the ID of one of your verification flows to send them through.
-     * Vouchsafe will respond with:
+     * Venne will respond with:
      * - a URL to redirect to the user to
      * - a unique ID for you to track the verification
      * If you have enabled "On request creation" emails in your flow, this also sends them an email.
@@ -209,7 +209,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     /**
      * Get a single verification by ID.
      * Returns the latest status, claim details and results for a verification you previously requested.
-     * Vouchsafe will respond with:
+     * Venne will respond with:
      * - the verification status and timestamps
      * - the identity claim details (e.g. name, email, phone number)
      * - the list of checks performed (e.g. liveness, photo ID, email verification) including outcomes and validations
@@ -275,7 +275,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     /**
      * Create a new team (Partners only).
      * Creates a new team with the specified configuration and admin users.
-     * Vouchsafe will respond with:
+     * Venne will respond with:
      * - a unique team ID for tracking
      * - the team name and public-facing name
      * - client credentials to authenticate team API requests
@@ -297,7 +297,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
         return $this->executeEndpoint(new \Vouchsafe\OpenAPI\Endpoint\CreateTeam($requestBody, $headerParameters));
     }
     /**
-     * Run quick [background checks](https://help.vouchsafe.id/en/articles/11075009-how-background-checks-work) on a user's details.
+     * Run quick background checks on a user's details.
      * Provide the user's details and the check(s) to run and receive the report.
      * First line of address should be taken from the results returned by the [`GET /postcode` endpoint](/api/v1/search-postcode).
      * The supported checks are:
@@ -307,7 +307,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * ### Caching and billing
      * To make it easier to test and demo, if you run the same smart lookup query within four hours, your results will be cached and you will not be charged again.
      * The `billable` field in the response body indicates whether tokens were charged for this call.
-     * > This endpoint supports sandbox mode. [See how sandbox mode works](https://help.vouchsafe.id/en/articles/11979598-how-does-sandbox-mode-work).
+     * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param \Vouchsafe\OpenAPI\Model\SmartLookupInput $requestBody
      * @throws \Vouchsafe\OpenAPI\Exception\PerformSmartLookupBadRequestException
      * @throws \Vouchsafe\OpenAPI\Exception\PerformSmartLookupUnauthorizedException
@@ -342,7 +342,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     }
     /**
      * Get a list of all the currently published verification flows.
-     * Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
+     * Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](/api/v1/request-verification).
      * Referee-specific verification flows cannot be started independently, so are not returned by this endpoint.
      * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @throws \Vouchsafe\OpenAPI\Exception\ListFlowsBadRequestException
@@ -357,7 +357,7 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     }
     /**
      * Get a specific verification flow.
-     * Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](https://app.vouchsafe.id/docs/operations/RequestVerification).
+     * Use an ID from one of these flows to request verifications with the  [`POST /verifications` endpoint](/api/v1/request-verification).
      * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param string $id The ID of the flow to retrieve.
      * @throws \Vouchsafe\OpenAPI\Exception\GetFlowBadRequestException
@@ -372,9 +372,9 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
         return $this->executeEndpoint(new \Vouchsafe\OpenAPI\Endpoint\GetFlow($id));
     }
     /**
-     * Get the digital ID schemes, photo IDs, supporting documents and trusted data sources Vouchsafe covers, optionally filtered by country and/or type.
+     * Get the digital ID schemes, photo IDs, supporting documents and trusted data sources Venne covers, optionally filtered by country and/or type.
      * Each item is listed once, with every jurisdiction it applies to in `country_codes`. Items that apply everywhere (e.g. passports, or supporting documents which aren't restricted by country) have an empty `country_codes` array.
-     * DIGITAL_ID includes our full digital ID provider catalog, not just the providers Vouchsafe has a working verification flow for — `id` is `null` for anything that can't be submitted anywhere today.
+     * DIGITAL_ID includes our full digital ID provider catalog, not just the providers Venne has a working verification flow for — `id` is `null` for anything that can't be submitted anywhere today.
      * @param array{
      *    "country_code"?: string, //Two-letter country code (ISO 3166-1 alpha-2) to filter by, e.g. `GB`. Case insensitive. Omit to see worldwide coverage.
      *    "type"?: string, //Evidence type to filter by. Omit to return all types.
@@ -391,10 +391,10 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
     }
     /**
      * Get the access token, needed for all other API requests.
-     * You will need your client ID and secret from the **API Integration** tab of the Vouchsafe dashboard.
+     * You will need your client ID and secret from the **API Integration** tab of the Venne dashboard.
      * Each access token is valid for 24 hours, after which you will need to re-authenticate.
      * Once you have an access token, pass it in future requests as a [Bearer token](https://workos.com/blog/understanding-bearer-tokens) in an `Authorization` header.
-     * Use an [SDK or library](https://help.vouchsafe.id/en/articles/12026847-vouchsafe-sdks-and-libraries) to simplify handling tokens
+     * Our SDKs for [Node.js](https://github.com/venne-hq/vouchsafe-node) and [PHP](https://github.com/venne-hq/vouchsafe-php) handle tokens for you.
      * > This endpoint supports sandbox mode. [See how sandbox mode works](/sandbox).
      * @param \Vouchsafe\OpenAPI\Model\AuthenticateInput $requestBody
      * @throws \Vouchsafe\OpenAPI\Exception\AuthenticateBadRequestException
@@ -412,9 +412,9 @@ class Client extends \Vouchsafe\OpenAPI\Runtime\Client\Client
      * For security reasons, other endpoints (e.g. `GET /verifications/{id}`) may return only an `artefact_key`.
      * Use this endpoint to exchange that key for a **time-limited pre-signed URL** that can be used
      * to download the file.
-     * You can also pass a **verification ID** instead of an artefact key. Vouchsafe then returns a pre-signed URL to that verification's **PDF report**.
+     * You can also pass a **verification ID** instead of an artefact key. Venne then returns a pre-signed URL to that verification's **PDF report**.
      * Reports aren't available while a verification is in progress or awaiting review, and return `409 Report not available`.
-     * Vouchsafe will respond with:
+     * Venne will respond with:
      * - the requested `artefact_key`
      * - a `download_url` (pre-signed and time-limited)
      * - an `expires_at` timestamp (ISO 8601, UTC)

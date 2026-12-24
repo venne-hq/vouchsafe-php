@@ -7,7 +7,7 @@ class CreateTeam extends \Vouchsafe\OpenAPI\Runtime\Client\BaseEndpoint implemen
     /**
      * Create a new team (Partners only).
      * Creates a new team with the specified configuration and admin users.
-     * Vouchsafe will respond with:
+     * Venne will respond with:
      * - a unique team ID for tracking
      * - the team name and public-facing name
      * - client credentials to authenticate team API requests
